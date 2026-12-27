@@ -38,3 +38,9 @@ COLLECTION_NAME = "contextly_documents"
 # Retrieval
 
 TOP_K = 4
+
+CANDIDATE_K = 10
+
+RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
+
+RERANK_CANDIDATE_K = 10

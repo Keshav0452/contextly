@@ -1,0 +1,89 @@
+[
+    {
+        "id": "Q001",
+        "question": "How many casual leaves do employees get annually?",
+        "expected_answer": "12 casual leaves annually.",
+        "expected_sources": [
+            "leave_policy.pdf"
+        ],
+        "category": "factual",
+        "difficulty": "easy",
+        "answerable": true
+    },
+    {
+        "id": "Q002",
+        "question": "How many sick leaves are provided annually?",
+        "expected_answer": "10 sick leaves annually.",
+        "expected_sources": [
+            "leave_policy.pdf"
+        ],
+        "category": "factual",
+        "difficulty": "easy",
+        "answerable": true
+    },
+    {
+        "id": "Q003",
+        "question": "Can employees work from home during their trial period?",
+        "expected_answer": "Remote work during probation is normally not permitted. Exceptions may require written approval from HR and the manager.",
+        "expected_sources": [
+            "remote_work_policy.pdf"
+        ],
+        "category": "semantic",
+        "difficulty": "medium",
+        "answerable": true
+    },
+    {
+        "id": "Q004",
+        "question": "Compare the annual casual and sick leave allowances.",
+        "expected_answer": "Employees receive 12 casual leaves and 10 sick leaves annually.",
+        "expected_sources": [
+            "leave_policy.pdf"
+        ],
+        "category": "comparison",
+        "difficulty": "medium",
+        "answerable": true
+    },
+    {
+        "id": "Q005",
+        "question": "When is a medical certificate required for sick leave?",
+        "expected_answer": "A medical certificate is required for three or more consecutive working days of sick leave.",
+        "expected_sources": [
+            "leave_policy.pdf"
+        ],
+        "category": "conditional",
+        "difficulty": "medium",
+        "answerable": true
+    },
+    {
+        "id": "Q006",
+        "question": "What are the hotel reimbursement limits under policy TR-102?",
+        "expected_answer": "INR 4500 per night in metro cities and INR 3000 per night in other Indian cities, excluding taxes. Higher expenses require written finance approval.",
+        "expected_sources": [
+            "travel_policy.pdf"
+        ],
+        "category": "keyword",
+        "difficulty": "medium",
+        "answerable": true
+    },
+    {
+        "id": "Q007",
+        "question": "What is the salary of the CEO?",
+        "expected_answer": "I couldn't find enough information in the provided documents.",
+        "expected_sources": [],
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "answerable": false
+    },
+    {
+        "id": "Q008",
+        "question": "Compare casual leave allowances with hotel reimbursement limits.",
+        "expected_answer": "Employees receive 12 casual leaves annually. Hotel reimbursement limits are INR 4500 per night in metro cities and INR 3000 per night in other Indian cities, excluding taxes.",
+        "expected_sources": [
+            "leave_policy.pdf",
+            "travel_policy.pdf"
+        ],
+        "category": "multi_document",
+        "difficulty": "hard",
+        "answerable": true
+    }
+]

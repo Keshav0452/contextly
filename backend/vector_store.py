@@ -67,3 +67,30 @@ def get_document_count(
     data = vector_store.get(include=[])
 
     return len(data["ids"])
+
+
+def get_all_documents(
+    vector_store: Chroma
+) -> list[Document]:
+
+    data = vector_store.get(
+        include=["documents", "metadatas"]
+    )
+
+    documents = []
+
+    for chunk_id, text, metadata in zip(
+        data["ids"],
+        data["documents"],
+        data["metadatas"]
+    ):
+
+        document = Document(
+            id=chunk_id,
+            page_content=text,
+            metadata=metadata or {}
+        )
+
+        documents.append(document)
+
+    return documents

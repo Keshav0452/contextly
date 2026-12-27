@@ -6,12 +6,15 @@ from langchain_core.vectorstores import VectorStoreRetriever
 def search_documents(
     query: str,
     vector_store: Chroma,
-    k: int = 4
+    k: int = 4,
+    source: str | None = None
 ) -> list[Document]:
 
+    filter_dict = {"source": source} if source is not None else None
     results = vector_store.similarity_search(
         query=query,
-        k=k
+        k=k,
+        filter=filter_dict
     )
 
     return results
