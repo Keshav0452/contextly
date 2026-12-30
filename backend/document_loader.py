@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -11,9 +10,7 @@ def load_pdf(file_path: Path) -> list[Document]:
 
     reader = PdfReader(file_path)
 
-    for page_number, page in enumerate(
-        reader.pages, start=1
-    ):
+    for page_number, page in enumerate(reader.pages, start=1):
 
         text = page.extract_text()
 
@@ -25,8 +22,8 @@ def load_pdf(file_path: Path) -> list[Document]:
             metadata={
                 "source": file_path.name,
                 "file_type": "pdf",
-                "page": page_number
-            }
+                "page": page_number,
+            },
         )
 
         documents.append(document)
@@ -39,9 +36,7 @@ def load_documents(directory_path: str) -> list[Document]:
     directory = Path(directory_path)
 
     if not directory.is_dir():
-        raise ValueError(
-            f"Invalid directory: {directory_path}"
-        )
+        raise ValueError(f"Invalid directory: {directory_path}")
 
     all_documents = []
 
@@ -55,15 +50,10 @@ def load_documents(directory_path: str) -> list[Document]:
 
             all_documents.extend(documents)
 
-            print(
-                f"Loaded: {file_path.name} "
-                f"| Pages: {len(documents)}"
-            )
+            print(f"Loaded: {file_path.name} " f"| Pages: {len(documents)}")
 
         except Exception as error:
 
-            print(
-                f"Failed to load {file_path.name}: {error}"
-            )
+            print(f"Failed to load {file_path.name}: {error}")
 
     return all_documents

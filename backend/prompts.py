@@ -1,10 +1,10 @@
 from langchain_core.prompts import ChatPromptTemplate
 
-RAG_PROMPT = ChatPromptTemplate.from_messages([
-
-    (
-        "system",
-        """
+RAG_PROMPT = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            """
 You are Contextly, an AI-powered knowledge assistant.
 
 Your task is to answer questions using only the
@@ -37,12 +37,11 @@ Citation rules:
     information to answer.
 13. Do not generate a separate sources section.
     The application will construct it automatically.
-"""
-    ),
-
-    (
-        "human",
-        """
+""",
+        ),
+        (
+            "human",
+            """
 Document Context:
 
 <context>
@@ -55,7 +54,7 @@ User Question:
 
 Answer the question based only on the document context
 and include supporting source references.
-"""
-    )
-
-])
+""",
+        ),
+    ]
+)

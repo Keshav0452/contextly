@@ -1,20 +1,12 @@
 import json
 from pathlib import Path
 
-
-DATASET_PATH = (
-    Path(__file__).resolve().parent
-    / "dataset.json"
-)
+DATASET_PATH = Path(__file__).resolve().parent / "dataset.json"
 
 
 def load_dataset() -> list[dict]:
 
-    with open(
-        DATASET_PATH,
-        "r",
-        encoding="utf-8"
-    ) as file:
+    with open(DATASET_PATH, "r", encoding="utf-8") as file:
 
         dataset = json.load(file)
 

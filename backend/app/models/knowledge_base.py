@@ -2,19 +2,9 @@ import uuid
 
 from datetime import datetime
 
-from sqlalchemy import (
-    String,
-    Text,
-    ForeignKey,
-    DateTime,
-    func
-)
+from sqlalchemy import String, Text, ForeignKey, DateTime, func
 
-from sqlalchemy.orm import (
-    Mapped,
-    mapped_column,
-    relationship
-)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 
@@ -23,42 +13,30 @@ class KnowledgeBase(Base):
 
     __tablename__ = "knowledge_bases"
 
-    id: Mapped[uuid.UUID] = mapped_column(
-        primary_key=True,
-        default=uuid.uuid4
-    )
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
 
     user_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
-        index=True
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
 
-    name: Mapped[str] = mapped_column(
-        String(150)
-    )
+    name: Mapped[str] = mapped_column(String(150))
 
-    description: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True
-    )
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        DateTime(timezone=True), server_default=func.now()
     )
 
-    user: Mapped["User"] = relationship(
-        back_populates="knowledge_bases"
-    )
+    user: Mapped["User"] = relationship(back_populates="knowledge_bases")
 
     documents: Mapped[list["Document"]] = relationship(
         back_populates="knowledge_base",
         cascade="all, delete-orphan",
-        passive_deletes=True
+        passive_deletes=True,
     )
 
     chat_sessions: Mapped[list["ChatSession"]] = relationship(
         back_populates="knowledge_base",
         cascade="all, delete-orphan",
-        passive_deletes=True
+        passive_deletes=True,
     )

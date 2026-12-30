@@ -1,6 +1,10 @@
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
+from langchain_core.runnables import (
+    RunnableLambda,
+    RunnableParallel,
+    RunnablePassthrough,
+)
 from langchain_chroma import Chroma
 from contextual_compressor import ContextualCompressor
 
@@ -83,15 +87,9 @@ def create_rag_chain(
             k=k,
         )
 
-        parents = parent_retriever.expand(
-            ranked_children
-        )
+        parents = parent_retriever.expand(ranked_children)
 
-        compressed_documents = compressor.compress(
-            query=query,
-            documents=parents
-        )
-
+        compressed_documents = compressor.compress(query=query, documents=parents)
 
         return parents
 
@@ -133,45 +131,27 @@ def create_rag_chain(
     return rag_chain
 
 
-def create_basic_rag_chain(
-    vector_store: Chroma,
-    k: int = 4
-):
+def create_basic_rag_chain(vector_store: Chroma, k: int = 4):
 
-    retriever = vector_store.as_retriever(
-        search_kwargs={"k": k}
-    )
+    retriever = vector_store.as_retriever(search_kwargs={"k": k})
 
     model = get_llm()
 
-    answer_chain = (
-        RAG_PROMPT
-        | model
-        | StrOutputParser()
-    )
+    answer_chain = RAG_PROMPT | model | StrOutputParser()
 
     rag_chain = (
-        RunnableParallel(
-            documents=retriever,
-            question=RunnablePassthrough()
-        )
+        RunnableParallel(documents=retriever, question=RunnablePassthrough())
         | RunnablePassthrough.assign(
-            context=lambda data: format_documents(
-                data["documents"]
-            )
+            context=lambda data: format_documents(data["documents"])
         )
+        | RunnablePassthrough.assign(answer=answer_chain)
         | RunnablePassthrough.assign(
-            answer=answer_chain
-        )
-        | RunnablePassthrough.assign(
-            sources=lambda data: build_sources(
-                data["answer"],
-                data["documents"]
-            )
+            sources=lambda data: build_sources(data["answer"], data["documents"])
         )
     )
 
     return rag_chain
+
 
 def generate_answer(query: str, rag_chain) -> dict:
 

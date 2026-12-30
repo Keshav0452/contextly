@@ -3,10 +3,7 @@ from config import CANDIDATE_K
 
 from embedding_service import get_embedding_model
 
-from vector_store import (
-    get_vector_store,
-    get_all_documents
-)
+from vector_store import get_vector_store, get_all_documents
 
 from bm25_retriever import BM25Retriever
 from hybrid_retriever import HybridRetriever
@@ -29,7 +26,7 @@ def main():
     hybrid_retriever = HybridRetriever(
         vector_store=vector_store,
         bm25_retriever=bm25_retriever,
-        candidate_k=CANDIDATE_K
+        candidate_k=CANDIDATE_K,
     )
 
     print("Hybrid retriever is ready!")
@@ -44,17 +41,11 @@ def main():
         if not query:
             continue
 
-        results = hybrid_retriever.search(
-            query=query,
-            k=TOP_K
-        )
+        results = hybrid_retriever.search(query=query, k=TOP_K)
 
         print("\nTotal retrieved chunks:", len(results))
 
-        for index, document in enumerate(
-            results,
-            start=1
-        ):
+        for index, document in enumerate(results, start=1):
 
             print(f"\nDocument: {index}")
 

@@ -7,17 +7,12 @@ def extract_citation_ids(answer: str) -> list[int]:
 
     matches = re.findall(r"\[(\d+)\]", answer)
 
-    citation_ids = list(
-        dict.fromkeys(int(match) for match in matches)
-    )
+    citation_ids = list(dict.fromkeys(int(match) for match in matches))
 
     return citation_ids
 
 
-def build_sources(
-    answer: str,
-    documents: list[Document]
-) -> list[dict]:
+def build_sources(answer: str, documents: list[Document]) -> list[dict]:
 
     citation_ids = extract_citation_ids(answer)
 
@@ -37,7 +32,7 @@ def build_sources(
             "source": document.metadata.get("source"),
             "title": document.metadata.get("title"),
             "page": document.metadata.get("page"),
-            "content": document.page_content
+            "content": document.page_content,
         }
 
         sources.append(source)

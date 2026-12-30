@@ -9,10 +9,7 @@ class ParentDocumentRetriever:
 
         self.parent_store = parent_store
 
-    def expand(
-        self,
-        children: list[Document]
-    ) -> list[Document]:
+    def expand(self, children: list[Document]) -> list[Document]:
 
         parents = []
 

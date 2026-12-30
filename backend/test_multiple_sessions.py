@@ -3,7 +3,6 @@ from vector_store import get_vector_store
 from rag_service import create_rag_chain
 from conversational_rag import ConversationalRAG
 
-
 embeddings = get_embedding_model()
 
 vector_store = get_vector_store(embeddings)
@@ -28,10 +27,7 @@ while True:
     if not question:
         continue
 
-    result = chatbot.chat(
-        session_id=session_id,
-        question=question
-    )
+    result = chatbot.chat(session_id=session_id, question=question)
 
     print("Rewritten:", result["rewritten_question"])
 

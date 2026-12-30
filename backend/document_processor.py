@@ -1,4 +1,3 @@
-
 import re
 import uuid
 from pathlib import Path
@@ -34,32 +33,25 @@ def enrich_metadata(document: Document) -> dict:
     source = metadata["source"]
     page = metadata["page"]
 
-    document_id = str(
-        uuid.uuid5(uuid.NAMESPACE_URL, source)
-    )
+    document_id = str(uuid.uuid5(uuid.NAMESPACE_URL, source))
 
-    page_id = str(
-        uuid.uuid5(
-            uuid.NAMESPACE_URL,
-            f"{document_id}:page:{page}"
-        )
-    )
+    page_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{document_id}:page:{page}"))
 
     title = Path(source).stem.replace("_", " ").title()
 
-    metadata.update({
-        "document_id": document_id,
-        "page_id": page_id,
-        "title": title,
-        "character_count": len(document.page_content)
-    })
+    metadata.update(
+        {
+            "document_id": document_id,
+            "page_id": page_id,
+            "title": title,
+            "character_count": len(document.page_content),
+        }
+    )
 
     return metadata
 
 
-def preprocess_documents(
-    documents: list[Document]
-) -> list[Document]:
+def preprocess_documents(documents: list[Document]) -> list[Document]:
 
     processed_documents = []
 
@@ -71,13 +63,10 @@ def preprocess_documents(
             continue
 
         processed_document = Document(
-            page_content=cleaned_text,
-            metadata=document.metadata.copy()
+            page_content=cleaned_text, metadata=document.metadata.copy()
         )
 
-        processed_document.metadata = enrich_metadata(
-            processed_document
-        )
+        processed_document.metadata = enrich_metadata(processed_document)
 
         processed_documents.append(processed_document)
 

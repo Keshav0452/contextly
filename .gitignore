@@ -26,3 +26,5 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+backend/storage/

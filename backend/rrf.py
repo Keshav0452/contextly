@@ -2,9 +2,7 @@ from langchain_core.documents import Document
 
 
 def reciprocal_rank_fusion(
-    ranked_lists: list[list[Document]],
-    c: int = 60,
-    top_k: int = 4
+    ranked_lists: list[list[Document]], c: int = 60, top_k: int = 4
 ) -> list[Document]:
 
     scores = {}
@@ -14,10 +12,7 @@ def reciprocal_rank_fusion(
 
         seen_ids = set()
 
-        for rank, document in enumerate(
-            ranked_list,
-            start=1
-        ):
+        for rank, document in enumerate(ranked_list, start=1):
 
             chunk_id = document.metadata["chunk_id"]
 
@@ -33,13 +28,6 @@ def reciprocal_rank_fusion(
 
             documents[chunk_id] = document
 
-    ranked_ids = sorted(
-        scores,
-        key=lambda chunk_id: scores[chunk_id],
-        reverse=True
-    )
+    ranked_ids = sorted(scores, key=lambda chunk_id: scores[chunk_id], reverse=True)
 
-    return [
-        documents[chunk_id]
-        for chunk_id in ranked_ids[:top_k]
-    ]
+    return [documents[chunk_id] for chunk_id in ranked_ids[:top_k]]

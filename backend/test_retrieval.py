@@ -2,10 +2,7 @@ from config import TOP_K
 
 from embedding_service import get_embedding_model
 
-from vector_store import (
-    get_vector_store,
-    get_all_documents
-)
+from vector_store import get_vector_store, get_all_documents
 
 from retriever import search_documents_with_score
 
@@ -16,13 +13,9 @@ def main():
 
     embeddings = get_embedding_model()
 
-    vector_store = get_vector_store(
-        embeddings
-    )
+    vector_store = get_vector_store(embeddings)
 
-    documents = get_all_documents(
-        vector_store
-    )
+    documents = get_all_documents(vector_store)
 
     if not documents:
 
@@ -30,9 +23,7 @@ def main():
 
         return
 
-    bm25_retriever = BM25Retriever(
-        documents
-    )
+    bm25_retriever = BM25Retriever(documents)
 
     print("Total indexed chunks:", len(documents))
 
@@ -49,22 +40,14 @@ def main():
             continue
 
         semantic_results = search_documents_with_score(
-            query=query,
-            vector_store=vector_store,
-            k=TOP_K
+            query=query, vector_store=vector_store, k=TOP_K
         )
 
-        bm25_results = bm25_retriever.search_with_score(
-            query=query,
-            k=TOP_K
-        )
+        bm25_results = bm25_retriever.search_with_score(query=query, k=TOP_K)
 
         print("\n===== SEMANTIC SEARCH =====")
 
-        for rank, (document, score) in enumerate(
-            semantic_results,
-            start=1
-        ):
+        for rank, (document, score) in enumerate(semantic_results, start=1):
 
             print(f"\nRank: {rank}")
 
@@ -76,17 +59,13 @@ def main():
 
             print("Content:", document.page_content[:300])
 
-
         print("\n===== BM25 SEARCH =====")
 
         if not bm25_results:
 
             print("No matching documents found.")
 
-        for rank, (document, score) in enumerate(
-            bm25_results,
-            start=1
-        ):
+        for rank, (document, score) in enumerate(bm25_results, start=1):
 
             print(f"\nRank: {rank}")
 

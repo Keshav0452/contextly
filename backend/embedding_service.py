@@ -5,16 +5,13 @@ from config import EMBEDDING_MODEL
 
 def get_embedding_model() -> GoogleGenerativeAIEmbeddings:
 
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model=EMBEDDING_MODEL
-    )
+    embeddings = GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
 
     return embeddings
 
 
 def embed_chunks(
-    chunks: list[Document],
-    embeddings: GoogleGenerativeAIEmbeddings
+    chunks: list[Document], embeddings: GoogleGenerativeAIEmbeddings
 ) -> list[list[float]]:
 
     texts = [chunk.page_content for chunk in chunks]
@@ -27,10 +24,7 @@ def embed_chunks(
     return vectors
 
 
-def embed_query(
-    query: str,
-    embeddings: GoogleGenerativeAIEmbeddings
-) -> list[float]:
+def embed_query(query: str, embeddings: GoogleGenerativeAIEmbeddings) -> list[float]:
 
     vector = embeddings.embed_query(query)
 

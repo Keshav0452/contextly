@@ -3,31 +3,19 @@ from statistics import mean
 
 from evaluation.dataset_loader import load_dataset
 
-from evaluation.retrieval_metrics import (
-    evaluate_retrieval
-)
+from evaluation.retrieval_metrics import evaluate_retrieval
 
-from evaluation.generation_metrics import (
-    GenerationEvaluator
-)
+from evaluation.generation_metrics import GenerationEvaluator
 
 from embedding_service import get_embedding_model
 from vector_store import get_vector_store
 
-from rag_service import (
-    create_basic_rag_chain,
-    create_rag_chain
-)
+from rag_service import create_basic_rag_chain, create_rag_chain
 
 from config import TOP_K
 
 
-def evaluate_pipeline(
-    rag_chain,
-    dataset,
-    evaluator,
-    k=4
-):
+def evaluate_pipeline(rag_chain, dataset, evaluator, k=4):
 
     retrieval_results = []
     generation_results = []
@@ -47,30 +35,27 @@ def evaluate_pipeline(
 
         latencies.append(latency)
 
-        retrieved_sources = list(dict.fromkeys(
-            document.metadata["source"]
-            for document in result["documents"]
-        ))
+        retrieved_sources = list(
+            dict.fromkeys(
+                document.metadata["source"] for document in result["documents"]
+            )
+        )
 
-        retrieval_results.append({
-            "retrieved": retrieved_sources,
-            "relevant": item["expected_sources"]
-        })
+        retrieval_results.append(
+            {"retrieved": retrieved_sources, "relevant": item["expected_sources"]}
+        )
 
         generation_score = evaluator.evaluate(
             question=question,
             expected_answer=item["expected_answer"],
             generated_answer=result["answer"],
             context=result["context"],
-            answerable=item["answerable"]
+            answerable=item["answerable"],
         )
 
         generation_results.append(generation_score)
 
-    retrieval_scores = evaluate_retrieval(
-        retrieval_results,
-        k=k
-    )
+    retrieval_scores = evaluate_retrieval(retrieval_results, k=k)
 
     faithfulness_scores = [
         result["faithfulness"]
@@ -80,24 +65,14 @@ def evaluate_pipeline(
 
     return {
         **retrieval_scores,
-
-        "correctness": mean(
-            r["correctness"]
-            for r in generation_results
-        ),
-
-        "faithfulness": (
-            mean(faithfulness_scores)
-            if faithfulness_scores else None
-        ),
-
+        "correctness": mean(r["correctness"] for r in generation_results),
+        "faithfulness": (mean(faithfulness_scores) if faithfulness_scores else None),
         "abstention_accuracy": mean(
-            r["abstention_correct"]
-            for r in generation_results
+            r["abstention_correct"] for r in generation_results
         ),
-
-        "average_latency": mean(latencies)
+        "average_latency": mean(latencies),
     }
+
 
 def main():
 
@@ -112,33 +87,17 @@ def main():
 
     evaluator = GenerationEvaluator()
 
-    basic_chain = create_basic_rag_chain(
-        vector_store,
-        k=TOP_K
-    )
+    basic_chain = create_basic_rag_chain(vector_store, k=TOP_K)
 
-    advanced_chain = create_rag_chain(
-        vector_store,
-        k=TOP_K
-    )
+    advanced_chain = create_rag_chain(vector_store, k=TOP_K)
 
     print("\nEvaluating Basic RAG")
 
-    basic_scores = evaluate_pipeline(
-        basic_chain,
-        dataset,
-        evaluator,
-        k=TOP_K
-    )
+    basic_scores = evaluate_pipeline(basic_chain, dataset, evaluator, k=TOP_K)
 
     print("\nEvaluating Advanced RAG")
 
-    advanced_scores = evaluate_pipeline(
-        advanced_chain,
-        dataset,
-        evaluator,
-        k=TOP_K
-    )
+    advanced_scores = evaluate_pipeline(advanced_chain, dataset, evaluator, k=TOP_K)
 
     print("\nFINAL COMPARISON")
 
@@ -146,8 +105,10 @@ def main():
 
         print(
             metric,
-            "| Basic:", basic_scores[metric],
-            "| Advanced:", advanced_scores[metric]
+            "| Basic:",
+            basic_scores[metric],
+            "| Advanced:",
+            advanced_scores[metric],
         )
 
 

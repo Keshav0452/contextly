@@ -4,17 +4,11 @@ from config import TOP_K
 
 from embedding_service import get_embedding_model
 
-from vector_store import (
-    get_vector_store,
-    get_document_count
-)
+from vector_store import get_vector_store, get_document_count
 
 from ingestion_service import ingest_documents
 
-from rag_service import (
-    create_rag_chain,
-    generate_answer
-)
+from rag_service import create_rag_chain, generate_answer
 
 
 def run_ingestion(vector_store):
@@ -36,10 +30,7 @@ def run_chat(vector_store):
 
         return
 
-    rag_chain = create_rag_chain(
-        vector_store=vector_store,
-        k=TOP_K
-    )
+    rag_chain = create_rag_chain(vector_store=vector_store, k=TOP_K)
 
     print("\nContextly is ready!")
 
@@ -63,10 +54,7 @@ def run_chat(vector_store):
 
                 continue
 
-            result = generate_answer(
-                query=query,
-                rag_chain=rag_chain
-            )
+            result = generate_answer(query=query, rag_chain=rag_chain)
 
             print("\nContextly:", result["answer"])
 
@@ -84,10 +72,7 @@ def run_chat(vector_store):
 
             if result["invalid_citations"]:
 
-                print(
-                    "\nWarning: Invalid citation IDs:",
-                    result["invalid_citations"]
-                )
+                print("\nWarning: Invalid citation IDs:", result["invalid_citations"])
 
         except (KeyboardInterrupt, EOFError):
 
@@ -102,14 +87,9 @@ def run_chat(vector_store):
 
 def main():
 
-    parser = argparse.ArgumentParser(
-        description="Contextly AI Knowledge Assistant"
-    )
+    parser = argparse.ArgumentParser(description="Contextly AI Knowledge Assistant")
 
-    parser.add_argument(
-        "command",
-        choices=["ingest", "chat", "stats"]
-    )
+    parser.add_argument("command", choices=["ingest", "chat", "stats"])
 
     args = parser.parse_args()
 
@@ -127,10 +107,7 @@ def main():
 
     elif args.command == "stats":
 
-        print(
-            "Total stored chunks:",
-            get_document_count(vector_store)
-        )
+        print("Total stored chunks:", get_document_count(vector_store))
 
 
 if __name__ == "__main__":

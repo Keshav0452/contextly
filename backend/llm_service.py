@@ -4,9 +4,6 @@ from config import LLM_MODEL, TEMPERATURE
 
 def get_llm() -> ChatGoogleGenerativeAI:
 
-    model = ChatGoogleGenerativeAI(
-        model=LLM_MODEL,
-        temperature=TEMPERATURE
-    )
+    model = ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=TEMPERATURE)
 
     return model

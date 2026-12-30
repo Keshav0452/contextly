@@ -1,6 +1,5 @@
 from query_generator import QueryGenerator
 
-
 generator = QueryGenerator()
 
 query = input("Enter your question: ")
